@@ -1,0 +1,6 @@
+packages:
+  - "server"
+  - "web"
+  - "infra"
+  - "shared/*"
+  - "e2e"

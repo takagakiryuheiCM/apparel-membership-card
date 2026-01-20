@@ -1,64 +1,79 @@
-# Apparel Membership Card
+# アパレル会員証LINEミニアプリ
 
-アパレル会員カードシステム
+アパレルショップ向けの会員証LINEミニアプリのソースコードです。
 
 ## 概要
 
-このプロジェクトは、アパレルブランド向けの会員カード管理システムです。
-
-## 技術スタック
-
-- **Backend**: Express + TypeScript
-- **Database**: DynamoDB
-- **Infrastructure**: AWS CDK
-- **Architecture**: レイヤードアーキテクチャ
+このプロジェクトは、ファッションモール様向けにアパレルショップの会員証をデジタル化するLINEミニアプリを開発するものです。
 
 ## プロジェクト構成
 
 ```
 apparel-membership-card/
-├── src/
-│   ├── domain/          # ドメインモデル
-│   ├── repository/      # リポジトリ層
-│   ├── usecase/         # ユースケース層
-│   ├── handler/         # ハンドラー層
-│   └── infrastructure/  # インフラストラクチャ層
-├── cdk/                 # CDKスタック定義
-├── tests/               # テスト
-└── package.json
+├── server/           # バックエンドAPI (Express + TypeScript)
+├── web/              # フロントエンド (React + Vite)
+├── infra/            # IaC (AWS CDK)
+├── shared/           # 共通ユーティリティ
+└── e2e/              # E2Eテスト (Playwright)
 ```
 
-## セットアップ
+## 技術スタック
 
-### 必要な環境
+### フロントエンド
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- SWR
 
-- Node.js (v18以上)
-- AWS CLI
+### バックエンド
+- Express.js
+- TypeScript
+- DynamoDB
+- AWS Lambda (Serverless Express)
+
+### インフラ
 - AWS CDK
+- API Gateway
+- CloudFront + S3
+
+## 開発環境セットアップ
+
+### 前提条件
+- Node.js v18以上
+- pnpm
+- AWS CLI (設定済み)
 
 ### インストール
 
 ```bash
-npm install
+pnpm install
 ```
 
-### 開発環境の起動
+### 開発サーバー起動
 
 ```bash
-npm run dev
+# フロントエンド
+pnpm --filter web dev
+
+# バックエンド
+pnpm --filter server dev
 ```
 
-## 開発ガイド
+## アーキテクチャ
 
-このプロジェクトはレイヤードアーキテクチャに基づいて実装されています。
+レイヤードアーキテクチャを採用しています。
 
-- **ドメインモデル**: ビジネスロジックとエンティティ
-- **リポジトリ**: データアクセス層
-- **ユースケース**: アプリケーションロジック
-- **ハンドラー**: APIエンドポイントの実装
+- **Handler**: APIエンドポイント
+- **Controller**: リクエストバリデーション
+- **Use Case**: ビジネスロジック
+- **Domain**: ドメインモデル・リポジトリインターフェース
+- **Infrastructure**: リポジトリ実装・外部API連携
 
-詳細な実装ガイドについては、`.claude/skills/server-api-implementation/SKILL.md`を参照してください。
+詳細は [レイヤードアーキテクチャ設計](../wiki/3.設計/レイヤードアーキテクチャ設計.md) を参照してください。
 
-## ライセンス
+## 関連ドキュメント
 
-[ライセンス情報を記載]
+- [Wiki](../wiki/)
+- [GitHub Issues](../issues/)
+- [DB設計](../wiki/3.設計/DB設計.md)

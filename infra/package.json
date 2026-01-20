@@ -1,0 +1,22 @@
+{
+  "name": "@apparel-membership-card/infra",
+  "version": "1.0.0",
+  "description": "アパレル会員証 インフラ (AWS CDK)",
+  "scripts": {
+    "build": "tsc",
+    "cdk": "cdk",
+    "deploy:dev": "cdk deploy --all -c env=dev",
+    "deploy:prd": "cdk deploy --all -c env=prd",
+    "diff": "cdk diff",
+    "synth": "cdk synth"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.100.0",
+    "constructs": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "aws-cdk": "^2.100.0",
+    "typescript": "^5.0.0"
+  }
+}
